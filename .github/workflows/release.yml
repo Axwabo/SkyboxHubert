@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  release:
+    types: [ published ]
+
+permissions:
+  contents: write
+
+jobs:
+
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v5
+
+      - name: Download References
+        uses: Axwabo/scpsl-references-downloader@v1
+        with:
+          branch: experimental
+
+      - name: Build
+        run: dotnet build -c Release -o Output
+
+      - name: Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "Output/SkyboxHubertSpawner.dll"
